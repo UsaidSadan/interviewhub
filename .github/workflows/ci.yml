@@ -1,0 +1,54 @@
+name: InterviewHub CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [20.x]
+        
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        
+    - name: Install Server Dependencies
+      run: cd server && npm ci
+      
+    - name: Install Client Dependencies
+      run: cd client && npm ci
+      
+    - name: Typecheck Server
+      run: cd server && npm run typecheck
+      
+    - name: Typecheck Client
+      run: cd client && npm run typecheck
+      
+    - name: Run Server Tests
+      run: cd server && npm test
+      env:
+        JWT_ACCESS_SECRET: test_secret
+        JWT_REFRESH_SECRET: test_secret
+        CLOUDINARY_CLOUD_NAME: test
+        CLOUDINARY_API_KEY: test
+        CLOUDINARY_API_SECRET: test
+        SMTP_USER: test
+        SMTP_PASS: test
+        
+    - name: Build Server
+      run: cd server && npm run build
+      
+    - name: Build Client
+      run: cd client && npm run build
+      env:
+        NEXT_PUBLIC_API_URL: http://localhost:5000/api/v1

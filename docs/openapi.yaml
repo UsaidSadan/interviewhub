@@ -1,0 +1,96 @@
+openapi: 3.0.0
+info:
+  title: InterviewHub API
+  description: API documentation for InterviewHub, a platform for software engineering interview preparation.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Local Development Server
+tags:
+  - name: Auth
+    description: Authentication endpoints
+  - name: Questions
+    description: Question bank endpoints
+  - name: Notes
+    description: Personal notes endpoints
+paths:
+  /auth/register:
+    post:
+      summary: Register a new user
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password]
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 6
+      responses:
+        '201':
+          description: User registered successfully
+  /auth/login:
+    post:
+      summary: Login user
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Logged in successfully
+  /questions:
+    get:
+      summary: List questions
+      tags: [Questions]
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+        - in: query
+          name: search
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A list of questions
+  /notes:
+    get:
+      summary: Get all personal notes
+      tags: [Notes]
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: A list of notes
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: accessToken
