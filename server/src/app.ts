@@ -21,6 +21,7 @@ import resumeRoutes from "./routes/resume.routes";
 import userRoutes from "./routes/user.routes";
 import interviewRoutes from "./routes/interview.routes";
 import aiRoutes from "./routes/ai.routes";
+import adminRoutes from "./routes/admin.routes";
 
 /**
  * Create and configure the Express application.
@@ -98,6 +99,7 @@ app.use("/api/v1/resumes", resumeRoutes);
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/interviews", interviewRoutes);
 app.use("/api/v1/ai", aiRoutes);
+app.use("/api/v1/admin", adminRoutes);
 
 // ---------------------
 // Swagger UI Documentation

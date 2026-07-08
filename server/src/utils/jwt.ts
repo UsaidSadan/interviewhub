@@ -7,6 +7,7 @@ import { env } from "../config/env";
 export interface TokenPayload {
   id: string;
   email: string;
+  role: "user" | "admin";
 }
 
 /**
@@ -40,7 +41,7 @@ export const jwtUtils = {
   verifyAccessToken(token: string): TokenPayload {
     const decoded = jwt.verify(token, env.JWT_ACCESS_SECRET) as JwtPayload &
       TokenPayload;
-    return { id: decoded.id, email: decoded.email };
+    return { id: decoded.id, email: decoded.email, role: decoded.role };
   },
 
   /**
@@ -50,7 +51,7 @@ export const jwtUtils = {
   verifyRefreshToken(token: string): TokenPayload {
     const decoded = jwt.verify(token, env.JWT_REFRESH_SECRET) as JwtPayload &
       TokenPayload;
-    return { id: decoded.id, email: decoded.email };
+    return { id: decoded.id, email: decoded.email, role: decoded.role };
   },
 
   /**

@@ -105,6 +105,7 @@ export class AuthService {
     const tokenPayload: TokenPayload = {
       id: user._id.toString(),
       email: user.email,
+      role: user.role,
     };
     const tokens = jwtUtils.generateTokenPair(tokenPayload);
 
@@ -157,6 +158,7 @@ export class AuthService {
     const newTokens = jwtUtils.generateTokenPair({
       id: payload.id,
       email: payload.email,
+      role: payload.role,
     });
 
     // 5. Replace the old refresh token with the new one

@@ -180,6 +180,40 @@ export class UserRepository {
       refreshTokens: [], // Invalidate all sessions
     }).exec();
   }
+
+  /**
+   * List users with pagination and optional search by email/name.
+   */
+  async list(options: import("../interfaces").PaginationOptions, query?: string): Promise<import("../interfaces").PaginatedResult<IUser>> {
+    const page = options.page || 1;
+    const limit = options.limit || 10;
+    const skip = (page - 1) * limit;
+
+    const filter: import("mongoose").FilterQuery<IUser> = {};
+    if (query) {
+      filter.$or = [
+        { name: { $regex: query, $options: "i" } },
+        { email: { $regex: query, $options: "i" } }
+      ];
+    }
+
+    const [data, total] = await Promise.all([
+      User.find(filter)
+        .sort(options.sortBy ? { [options.sortBy]: options.sortOrder === "desc" ? -1 : 1 } : { createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .exec(),
+      User.countDocuments(filter).exec(),
+    ]);
+
+    return {
+      data,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    };
+  }
 }
 
 export const userRepository = new UserRepository();

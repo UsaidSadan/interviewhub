@@ -30,11 +30,38 @@ export const authenticate = (
     (req as AuthenticatedRequest).user = {
       id: payload.id,
       email: payload.email,
-      role: "user", // Will be enriched when RBAC is added
+      role: payload.role, // Extracted from JWT payload
     };
 
     next();
   } catch {
     next(new ApiError(HttpStatus.UNAUTHORIZED, Messages.INVALID_TOKEN));
   }
+};
+
+/**
+ * Authorize middleware — restricts access to specific roles.
+ * Must be used AFTER authenticate middleware.
+ */
+export const authorize = (...roles: string[]) => {
+  return (req: Request, _res: Response, next: NextFunction): void => {
+    const user = (req as AuthenticatedRequest).user;
+
+    if (!user) {
+      return next(
+        new ApiError(HttpStatus.UNAUTHORIZED, Messages.UNAUTHORIZED)
+      );
+    }
+
+    if (!roles.includes(user.role)) {
+      return next(
+        new ApiError(
+          HttpStatus.FORBIDDEN,
+          "You do not have permission to perform this action"
+        )
+      );
+    }
+
+    next();
+  };
 };

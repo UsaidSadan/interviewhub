@@ -34,7 +34,6 @@ export default function LandingPage() {
           </div>
           <nav className="hidden md:flex items-center gap-8">
             <Link href="#features" className="text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors">Features</Link>
-            <Link href="#pricing" className="text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors">Pricing</Link>
           </nav>
           <div className="flex items-center gap-4">
             <Link href="/login" className="text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors hidden sm:block">
@@ -80,11 +79,6 @@ export default function LandingPage() {
               >
                 Start Practicing Free <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
-            </motion.div>
-            
-            <motion.div custom={4} initial="hidden" animate="visible" variants={fadeUpVariants} className="mt-16 text-[13px] text-muted-foreground flex items-center justify-center gap-8 opacity-60">
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4" /> No credit card required</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4" /> Open source</div>
             </motion.div>
           </div>
         </section>
